@@ -3,17 +3,12 @@ function path = cardImg(card)
 %   path = cardImg(13)  ../assets/cards/KH.jpg
 %   path = cardImg(0)   ../assets/cards/back.jpg
     arguments
-        card {mustBeInteger,mustBeInRange(card, 0, 52)}
+        card (1,1) double {mustBeInteger, mustBeInRange(card, 0, 52)}
     end
-    packageDir  = fileparts(mfilename('fullpath'));             % ../Suits52/+cards
-    projectRoot = fileparts(packageDir);                        % ../Suits52/
-    cardsDir    = fullfile(projectRoot, 'assets', 'cards');     % ../Suits52/assets/cards
-  
+    
     if card == 0
-        fileName = "back";
+        path = assets.fullPath("cards", "back.png");
     else
-        fileName = cards.cardName(card);
+        path = assets.fullPath("cards", "faces", cards.cardName(card) + ".png");
     end
-
-    path = fullfile(cardsDir, fileName + ".png");
 end

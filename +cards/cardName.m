@@ -7,8 +7,8 @@ function name = cardName(card)
         rankNames = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
         suitNames = ["H", "D", "C", "S"];
 
-        rank = cards.rankOf(card);
-        suit = cards.suitOf(card);
+        r = cards.rankOf(card);
+        s = cards.suitOf(card);
         
-        name = rankNames(rank) + suitNames(suit);
+        name = rankNames(r) + suitNames(s);
 end
