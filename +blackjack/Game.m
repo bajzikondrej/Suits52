@@ -25,6 +25,8 @@ classdef Game < handle
             obj.Shoe = shuffleDeck(newDeck(obj.NumDecks));
         end
 
+
+
         function card = draw(obj)
             if numel(obj.Shoe) > 20     % reshuffle when low on cards
                 obj.newShoe()
@@ -33,19 +35,19 @@ classdef Game < handle
             obj.Shoe(1) = [];   % delete top card from shoe
         end
 
+
+
         function startRound(obj, bet)
-
-
             obj.Bet = bet;
             obj.PlayerHand = [obj.draw(), obj.draw()];
             obj.DealerHand = [obj.draw(), obj.draw()];
             obj.Phase = "playerTurn";
         end
 
+
+
         function hit(obj)
             obj.PlayerHand(end+1) = obj.draw();
-            
         end
-        
     end
 end
