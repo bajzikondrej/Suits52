@@ -1,0 +1,36 @@
+Suits52/
+├── Suits52.mlapp               % not started - one tab (later - per game (uitabgroup))
+├── main.m                      % not started - launcher
+│
+├── +assets/
+│   └── fullPath.m              % done - builds full paths to assets
+│
+├── +cards/
+│   ├── newDeck.m               % done - creates a shoe of n decks [1,..., 52]
+│   ├── shuffleDeck.m           % done - returns a shuffled copy of a deck
+│   ├── rankOf.m                % done - rank (1,..., 13) of every card in an array
+│   ├── suitOf.m                % done - suit (H, D, C, S) of every card
+│   ├── cardName.m              % done - returns card name (rank,suit)
+│   └── cardImg.m               % done - full path to card pngs (needs images)
+│
+├── +blackjack/
+│   ├── Game.m                  % in progress - state + methods: draw, startRound, hit,
+│   │                           %   stand, dealerPlay, settle
+│   └── handValue.m             % done - accounting for soft ace
+│
+├── +poker/                     % maybe later
+│
+├── assets/
+│   ├── cards/
+│   │   ├── faces/              % not started - AH.png ... KS.png (52 files)
+│   │   └── back.png            % not started
+│   ├── ui/
+│   │   ├── buttons/            % not started
+│   │   ├── table/              % not started
+│   │   └── icons/              % not started
+│   ├── animations/
+│   │   ├── cardFlip/           % not started - flip_01.png, flip_02.png ...
+│   │   └── chips/              % not started
+│   └── sounds/                 % not started
+│
+└── tests/
