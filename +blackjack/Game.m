@@ -8,7 +8,7 @@ classdef Game < handle
         DealerHand          (1,:) double = []           % dealer cards
         Bankroll            (1,1) double = 1000         % current bank
         Bet                 (1,1) double = 0            % current bet
-        Phase               (1,1) string = "betting"    % betting, playerTurn, dealerTurn, gameConclude, settled
+        Phase               (1,1) string = "betting"    % betting, playerTurn, dealerTurn, settled
         NumDecks            (1,1) double = 6
     end
 
@@ -40,7 +40,7 @@ classdef Game < handle
             end
 
             %pregame check
-            if ismember(obj.Phase, ["playerTurn","dealerTurn","settled"])
+            if ismember(obj.Phase, ["playerTurn","dealerTurn"])
                 error("blackjack:Game:roundInProgress","Round is already in progress")
             end
             if bet > obj.Bankroll
@@ -48,6 +48,7 @@ classdef Game < handle
             end
 
             %bet processing
+            obj.Phase = "betting";
             obj.Bet = bet;
             obj.Bankroll = obj.Bankroll - bet;
 
@@ -56,50 +57,80 @@ classdef Game < handle
             obj.DealerHand = [obj.draw(), obj.draw()];
 
             %check if natural blackjack
-            if obj.isNatural()
-                obj.settle("pWin")
+            if obj.isNatural(obj.PlayerHand)
+                obj.settle("pNatural")
+            else
+                obj.Phase = "playerTurn";
             end
-            obj.Phase = "playerTurn";
 
         end
 
         function hit(obj)
-            if ismember(obj.Phase,["betting","dealerTurn","settled"])
+            if ~ismember(obj.Phase,"playerTurn")
                 error("blackjack:Game:notPlayerTurn", "Its not players turn")
             end
             obj.PlayerHand(end+1) = obj.draw();
+            if blackjack.handValue(obj.PlayerHand) > 21
+                obj.settle("pBust")
+            end
         end
 
         function stand(obj)
-            if ismember(obj.Phase,["betting","dealerTurn","settled"])
+            if ~ismember(obj.Phase,"playerTurn")
                 error("blackjack:Game:notPlayerTurn", "Its not players turn")
             end
             obj.Phase = "dealerTurn";
-        end
-        
-        function bool = isNatural(obj)
-            if obj.Phase == "betting" && handValue(obj.PlayerHand) == 21
-                bool = true;
+            while blackjack.handValue(obj.DealerHand) < 17
+                obj.DealerHand(end+1) = obj.draw();
+            end
+
+            p = blackjack.handValue(obj.PlayerHand);
+            d = blackjack.handValue(obj.DealerHand);
+
+            if d > 21
+                obj.settle("dBust")
+            elseif obj.isNatural(obj.DealerHand)  
+                obj.settle("dWin")
+            elseif d > p
+                obj.settle("dWin")
+            elseif d == p
+                obj.settle("draw")
+            else
+                obj.settle("pWin")
             end
         end
 
-        function settle(obj, conclusion)            
+        function bool = isNatural(~, hand)
+            arguments
+                ~
+                hand (1,:) double
+            end
+            bool = numel(hand) == 2 && blackjack.handValue(hand) == 21;
+        end
+
+        function settle(obj, conclusion)
             switch conclusion
-                case "pBust"
-                case "dBust"
-                    obj.payout()
-                case "pWin"
-                    obj.payout()
-                case "dWin"
-                case "draw"
-                    obj.Bankroll = obj.Bankroll + obj.Bet;
+                case "pNatural"             % blackjack pays 3:2
+                    obj.payout(2.5)
+                case {"pWin","dBust"}       % win pays 1:1
+                    obj.payout(2)
+                case "draw"                 % bet returned
+                    obj.payout(1)
+                case {"pBust","dWin"}       % bet dedcuted at start of round
+                otherwise
+                    error("blackjack:Game:badConclusion", "Unknown conclusion: %s", conclusion) %s is placeholder for conclusion
             end
             obj.Phase = "settled";
         end
 
-        function payout(obj)
-            obj.Bankroll = obj.Bankroll + obj.Bet * 2;
+        function payout(obj,mult)
+            arguments
+                obj
+                mult (1,1) double = 2
+            end
+
+            obj.Bankroll = obj.Bankroll + obj.Bet * mult;
         end
-        
+
     end
 end
