@@ -10,7 +10,7 @@ classdef Game < handle
         Bet                 (1,1) double = 0            % current bet
         Phase               (1,1) string = "betting"    % betting, playerTurn, dealerTurn, settled
         NumDecks            (1,1) double = 6
-        GameConclusion      (1,1) string = "pWon"       % pWon, pLost, draw, inProgress, pNatural
+        GameConclusion      (1,1) string = "inProgress"       % pWon, pLost, draw, inProgress, pNatural
     end
 
     methods
