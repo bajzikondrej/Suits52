@@ -10,6 +10,7 @@ classdef Game < handle
         Bet                 (1,1) double = 0            % current bet
         Phase               (1,1) string = "betting"    % betting, playerTurn, dealerTurn, settled
         NumDecks            (1,1) double = 6
+        GameConclusion      (1,1) string = "pWon"       % pWon, pLost, draw, inProgress
     end
 
     methods
@@ -46,7 +47,7 @@ classdef Game < handle
             if bet > obj.Bankroll
                 error("blackjack:Game:insufficientFunds","Not enough funds in bankroll")
             end
-
+            obj.GameConclusion = "inProgress";
             %bet processing
             obj.Phase = "betting";
             obj.Bet = bet;
@@ -112,11 +113,15 @@ classdef Game < handle
             switch conclusion
                 case "pNatural"             % blackjack pays 3:2
                     obj.payout(2.5)
+                    obj.GameConclusion = "pWon";
                 case {"pWin","dBust"}       % win pays 1:1
                     obj.payout(2)
+                    obj.GameConclusion = "pWon";
                 case "draw"                 % bet returned
                     obj.payout(1)
+                    obj.GameConclusion = "draw";
                 case {"pBust","dWin"}       % bet dedcuted at start of round
+                    obj.GameConclusion = "pLost";
                 otherwise
                     error("blackjack:Game:badConclusion", "Unknown conclusion: %s", conclusion) %s is placeholder for conclusion
             end
