@@ -22,8 +22,8 @@ Suits52/
 │
 ├── assets/
 │   ├── cards/
-│   │   ├── faces/              % not started - AH.png ... KS.png (52 files)
-│   │   └── back.png            % not started
+│   │   ├── faces/              % done - AH.png ... KS.png (52 files)
+│   │   └── back.png            % done
 │   ├── ui/
 │   │   ├── buttons/            % not started
 │   │   ├── table/              % not started
