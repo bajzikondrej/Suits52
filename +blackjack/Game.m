@@ -10,7 +10,7 @@ classdef Game < handle
         Bet                 (1,1) double = 0            % current bet
         Phase               (1,1) string = "betting"    % betting, playerTurn, dealerTurn, settled
         NumDecks            (1,1) double = 6
-        GameConclusion      (1,1) string = "pWon"       % pWon, pLost, draw, inProgress
+        GameConclusion      (1,1) string = "pWon"       % pWon, pLost, draw, inProgress, pNatural
     end
 
     methods
@@ -113,7 +113,7 @@ classdef Game < handle
             switch conclusion
                 case "pNatural"             % blackjack pays 3:2
                     obj.payout(2.5)
-                    obj.GameConclusion = "pWon";
+                    obj.GameConclusion = "pNatural";
                 case {"pWin","dBust"}       % win pays 1:1
                     obj.payout(2)
                     obj.GameConclusion = "pWon";
